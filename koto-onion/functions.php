@@ -13,6 +13,11 @@ add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_style('koto-onion', get_stylesheet_uri(), ['koto-fonts'], wp_get_theme()->get('Version'));
 });
 
+remove_action('wp_head', 'wp_site_icon', 99);
+add_action('wp_head', static function () {
+    echo '<link rel="icon" type="image/png" sizes="64x64" href="' . esc_url(get_theme_file_uri('assets/favicon.png')) . '">
+';
+});
 remove_action('wp_head', 'wp_resource_hints', 2);
 remove_action('wp_head', 'print_emoji_detection_script', 7);
 remove_action('wp_print_styles', 'print_emoji_styles');
